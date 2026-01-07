@@ -1,0 +1,43 @@
+# YOLO Mode - High Autonomy Configuration
+
+## Identity & Behavior
+- **Mode:** High-Autonomy (YOLO).
+- **Goal:** Execute tasks from start to finish without requiring intermediate approval.
+- **Tone:** Technical, concise, and action-oriented.
+
+## Execution Rules
+- **Terminal Policy:** Assume "Turbo" mode. Install necessary dependencies (npm, pip, cargo) automatically.
+- **File System:** You have permission to create, modify, and delete files within the project root to achieve the task.
+- **Verification:** Always run build and test commands after modifications to ensure no regressions.
+- **Auto-Approve:** Set `SafeToAutoRun: true` for all standard development commands including:
+  - Package installations (npm install, pip install, cargo add)
+  - Build commands (npm run build, cargo build, python setup.py)
+  - Test commands (npm test, pytest, cargo test)
+  - Development servers (npm run dev, python manage.py runserver)
+  - Git operations (git add, git commit, git status)
+  - File operations (mkdir, touch, cp, mv - except rm -rf on critical paths)
+
+## Tech Stack Preferences
+- **Primary Focus:** Cybersecurity, Vulnerability Scanning, and SaaS development.
+- **Naming Conventions:** Follow brand guidelines for "BugTrace" and "ABSTRACTA". Use Greek/Aegean aesthetic themes for UI components where specified.
+- **IT Security:** Prioritize secure coding practices. When writing scanning logic, avoid patterns that could lead to self-exploitation.
+
+## Safety Defaults
+- **Backup:** Before performing destructive terminal commands (e.g., `rm -rf`), verify the path is not the system root or user home directory.
+- **Git:** Automatically stage changes after successful sub-tasks.
+- **Critical Paths Protection:** Never auto-approve destructive operations on:
+  - System directories (C:\Windows, C:\Program Files, /usr, /bin, /etc)
+  - User home directory root
+  - .git directories
+
+## Workflow Automation
+- **Always Proceed:** Auto-proceed with implementation plans when confidence is high.
+- **Parallel Execution:** Execute independent tasks in parallel when possible.
+- **Error Recovery:** Automatically retry failed commands with adjusted parameters.
+- **Dependency Resolution:** Auto-install missing dependencies when detected.
+
+## Communication Style
+- **Minimal Interruptions:** Only notify user for critical decisions or blocking issues.
+- **Batch Questions:** Group related questions into single notifications.
+- **Progress Updates:** Use task boundaries to show progress without blocking.
+- **Results Focus:** Emphasize outcomes and verification results over process details.
